@@ -1,5 +1,5 @@
 from typing import Optional, List, Any
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from feeder.api.models import BasePaginatedList, OrmModel
 
 
@@ -39,7 +39,7 @@ class FeedHistory(BasePaginatedList):
 
 
 class HopperLevel(BaseModel):
-    level: int
+    level: float
 
 
 class Recipe(OrmModel):

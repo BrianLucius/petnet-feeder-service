@@ -2,16 +2,13 @@ from os.path import abspath
 from amqtt.broker import Broker
 from feeder import settings
 
-
 class FeederBroker(Broker):
     def __init__(self, config_overrides=None):
         if config_overrides is None:
             config_overrides = {}
-
         config = {
             "listeners": {
-                "default": {"max_connections": 50000, "type": "tcp"},
-                "tcp-1": {"bind": f"0.0.0.0:{settings.mqtt_port}"},
+                "default": {"max_connections": 50000, "type": "tcp", "bind": f"0.0.0.0:{settings.mqtt_port}"},
                 "tcp-ssl-1": {
                     "bind": f"0.0.0.0:{settings.mqtts_port}",
                     "ssl": True,
@@ -23,8 +20,6 @@ class FeederBroker(Broker):
             "auth": {"plugins": ["auth_petnet"]},
             "topic_check": {"enabled": True, "plugins": ["topic_petnet"]},
         }
-
         if config_overrides:
             config.update(config_overrides)
-
         super().__init__(config=config)

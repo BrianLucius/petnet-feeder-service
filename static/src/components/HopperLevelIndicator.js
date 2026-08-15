@@ -10,7 +10,7 @@ export const HopperLevelIndicatorComponent = function (props) {
       <FormLabel>Hopper Level</FormLabel>
       <OverlayTrigger
         placement={"bottom"}
-        overlay={<Tooltip id={`tooltip-bottom`}>{`${props.level}%`}</Tooltip>}
+        overlay={<Tooltip id={`tooltip-bottom`}>{`${Math.round(props.level)}%`}</Tooltip>}
       >
         <ProgressBar variant="info" now={props.level} />
       </OverlayTrigger>

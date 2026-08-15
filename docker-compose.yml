@@ -1,0 +1,27 @@
+version: "3.2"
+services:
+  feedernet:
+    image: feedernet:modernize
+    container_name: feedernet
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:1883:1883"
+      - "0.0.0.0:8883:8883"
+      - "0.0.0.0:5000:5000"
+    volumes:
+      - feedernet-data:/data
+  nginx:
+    image: nginx:latest
+    container_name: feedernet-nginx
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    volumes:
+      - feedernet-data:/data
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - feedernet
+volumes:
+  feedernet-data:
+    external: true

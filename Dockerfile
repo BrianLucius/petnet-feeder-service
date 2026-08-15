@@ -1,5 +1,5 @@
-FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend-build
-WORKDIR /tmp
+FROM node:24-alpine AS frontend-build
+WORKDIR /app
 COPY static/package*.json ./
 COPY static/.npmrc ./
 COPY static/vite.config.js ./
@@ -10,11 +10,12 @@ RUN npm ci
 RUN npm run build
 
 FROM python:3.14-alpine
-WORKDIR /tmp
+ENV POETRY_VIRTUALENVS_CREATE=false
+WORKDIR /app
 COPY poetry.lock ./
 COPY pyproject.toml ./
 COPY feeder/ ./feeder
-COPY --from=frontend-build /tmp/dist ./static/build
+COPY --from=frontend-build /app/dist ./static/build
 COPY alembic.ini ./
 COPY README.md ./
 # This has a hack with pip to get around the fact that poetry doesn't handle extra index URLs correctly yet
@@ -35,7 +36,8 @@ RUN apk add --no-cache --virtual .build-deps \
     && apk del .build-deps \
     && rm -rf ~/.cache/pip \
     && rm -rf ~/.cache/pypoetry/{cache,artifacts}
-RUN adduser -D appuser && chown -R appuser /tmp
+RUN adduser -D appuser && chown -R appuser /app && mkdir -p /data && chown appuser /data
+RUN sed -i 's/reuse_address=True,/reuse_address=True, reuse_port=True,/' /usr/local/lib/python3.14/site-packages/amqtt/broker.py
 USER appuser
 CMD poetry run alembic upgrade head && poetry run python -m feeder
 EXPOSE 1883/tcp

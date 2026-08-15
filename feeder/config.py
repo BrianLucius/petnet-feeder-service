@@ -38,11 +38,11 @@ class Settings(BaseSettings):
     )
     app_id: str = "38973487e8241ea4483e88ef8ca7934c8663dc25"
     debug: bool = False
-    database_path: str = "./data.db"
+    database_path: str = "/data/data.db"
     mqtt_port: int = 1883
     mqtts_port: int = 8883
-    mqtts_public_key: str = "./cert.pem"
-    mqtts_private_key: str = "./pkey.pem"
+    mqtts_public_key: str = "/data/cert.pem"
+    mqtts_private_key: str = "/data/pkey.pem"
     http_port: int = 5000
     app_root: str = ""
     domain: str = ""  # Added as SAN to self-signed cert

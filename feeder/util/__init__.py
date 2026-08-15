@@ -20,6 +20,6 @@ def get_relative_timestamp(seconds_since_midnight: int, timezone: str) -> int:
         logger.exception("Failed to map feeder timezone!")
         zone = None
 
-    midnight = datetime.combine(datetime.now(zone), time.min)
+    midnight = zone.localize(datetime.combine(datetime.now(zone).date(), time.min)) 
     timestamp = datetime.timestamp(midnight) + seconds_since_midnight
     return int(timestamp * MILLIS_PER_SEC)
